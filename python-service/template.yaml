@@ -4,7 +4,7 @@ kind: Template
 metadata:
   name: python-service
   title: Python Service
-  description: Golden path for a new Python (FastAPI) microservice
+  description: Create, publish, build, and deploy a new Python (FastAPI) microservice — end to end
   tags:
     - python
     - recommended
@@ -63,6 +63,20 @@ spec:
         repoContentsUrl: ${{ steps.publish.output.repoContentsUrl }}
         catalogInfoPath: /catalog-info.yaml
 
+    - id: build-and-load
+      name: Build Image and Load into kind
+      action: kind:build-and-load
+      input:
+        imageName: ${{ parameters.name }}:latest
+        clusterName: poc-cluster
+
+    - id: apply
+      name: Deploy to Kubernetes
+      action: kubernetes:apply
+      input:
+        manifestDir: k8s
+        context: kind-poc-cluster
+
   output:
     links:
       - title: Repository
@@ -70,3 +84,8 @@ spec:
       - title: Open in Catalog
         icon: catalogEntity
         entityRef: ${{ steps.register.output.entityRef }}
+    text:
+      - title: Deployment Status
+        content: |
+          Service **${{ parameters.name }}** created, published, built, and deployed to `poc-cluster`.
+          Check the Kubernetes tab on the component page in a few seconds.
