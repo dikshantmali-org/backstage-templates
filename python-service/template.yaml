@@ -65,17 +65,15 @@ spec:
 
     - id: build-and-load
       name: Build Image and Load into kind
-      action: kind:build-and-load
+      action: debug:log
       input:
-        imageName: ${{ parameters.name }}:latest
-        clusterName: poc-cluster
+        message: "[STUB] Would build image ${{ parameters.name }}:latest and load it into cluster poc-cluster"
 
     - id: apply
       name: Deploy to Kubernetes
-      action: kubernetes:apply
+      action: debug:log
       input:
-        manifestDir: k8s
-        context: kind-poc-cluster
+        message: "[STUB] Would apply k8s manifests using context kind-poc-cluster"
 
   output:
     links:
